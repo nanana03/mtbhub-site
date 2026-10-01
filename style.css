@@ -107,6 +107,11 @@ h2, h3, .lead, .statement, .proof p, .caution, .strip p {
 }
 .get a.badge { display: inline-block; border-radius: 9px; line-height: 0; }
 .get a.badge img { width: 144px; height: auto; }
+/* Google Play は公式バッジが手元に無い＝文字のボタン（偽のバッジは描かない）。高さはバッジと同じ 48px */
+.get a.gp { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-sm); border: 1.5px solid var(--color-ink); border-radius: 9px;
+  color: var(--color-ink); font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out); }
+.get a.gp:hover { background: var(--color-paper-3); }
+.get a.gp:active { transform: translateY(1px); }
 .get small { font-size: var(--text-sm); color: var(--color-ink-2); line-height: 1.6; }
 
 /* 投稿1件の記録票。罫線入りの帳面として組む */
