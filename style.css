@@ -1,57 +1,273 @@
-/* MTB Hub の公開ページ。色はアプリの夜テーマ（src/theme.js の night）に合わせている。
-   ⚠️ アプリの色を変えたら、ここも合わせる。 */
-:root {
-  --bg: #14161C;      /* night.paper */
-  --card: #1E212A;    /* night.card */
-  --ink: #E7E9EE;     /* night.ink */
-  --sub: #A2A8B6;
-  --line: #2C3038;
-  --accent: #B8E62E;  /* night.accent */
-  --warn: #E8A33D;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* Hallmark · genre: editorial · macrostructure: Split Studio (bespoke hero: field-journal ledger) · design-system: design.md · designed-as-app
+ * theme: custom · vibe: "山の記録帳、座標の欄だけ空いている" · paper oklch(96% .015 90) · accent oklch(48% .09 55) earth-brown
+ * display: Shippori Mincho 800/600 (夜は Hiragino Sans 系) · body: system Japanese sans
+ * axes: light / high-contrast-serif / warm · enrichment: Tier B hand-built SVG contours · nav: N9 edge-aligned · footer: Ft6 letter close
+ * MTB Hub の公開ページ（index / privacy / terms 共通）。トークンは tokens.css。設計は design.md。
+ * ⚠️ 色はアプリ（src/theme.js の journal / night）に合わせている。アプリの色を変えたら tokens.css も合わせる。 */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
   line-height: 1.85;
-  -webkit-text-size-adjust: 100%;
+  font-kerning: normal;
 }
-main { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
-header.hero { text-align: center; padding: 32px 0 4px; }
-h1 { font-size: 1.9rem; letter-spacing: .02em; }
-h1 .hub { color: var(--accent); }
-.hero .en { color: var(--sub); font-size: .9rem; letter-spacing: .16em; margin-top: 2px; }
-.hero .tagline { margin-top: 16px; color: var(--ink); font-size: 1rem; }
-h2 {
-  font-size: 1.2rem; margin: 42px 0 14px;
-  padding-left: 12px; border-left: 4px solid var(--accent);
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--color-accent); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 2px; }
+strong { font-weight: 700; color: var(--color-ink); }
+.nb { display: inline-block; }
+
+/* ---------- 見出しの書体（明朝は palt で詰めて組む。斜体は使わない） ---------- */
+h1, h2, h3, .m {
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  font-style: normal;
+  font-feature-settings: "palt";
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
-h3 { font-size: 1rem; margin: 20px 0 8px; color: var(--accent); }
-p, li, td, th { color: var(--sub); font-size: .95rem; }
-strong { color: var(--ink); }
-.card {
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: 14px; padding: 18px 20px; margin-bottom: 12px;
+
+.wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ---------- 上端（N9: 端に寄せた最小のマスト） ---------- */
+.mast {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);
+  padding-block: var(--space-md);
+  position: relative; z-index: 2;
 }
-ul, ol { padding-left: 1.3em; }
-li { margin-bottom: .4em; }
-a { color: var(--accent); }
-.updated { color: var(--sub); font-size: .85rem; margin-top: 8px; }
-.badge {
-  display: inline-block; margin-top: 10px; padding: 5px 14px;
-  border-radius: 999px; background: rgba(184, 230, 46, .12);
-  color: var(--accent); font-size: .82rem;
+.wordmark {
+  font-family: var(--font-display); font-weight: var(--w-display);
+  font-size: 1.5rem; line-height: 1; letter-spacing: 0.01em;
+  color: var(--color-ink); text-decoration: none; white-space: nowrap;
 }
-table { width: 100%; border-collapse: collapse; margin: 6px 0 2px; }
-th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); font-size: .9rem; }
-th { color: var(--ink); font-weight: 800; }
-.note { color: var(--warn); }
-nav.links { text-align: center; margin-top: 28px; }
-nav.links a { margin: 0 10px; font-weight: 700; }
-footer {
-  margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
-  color: var(--sub); font-size: .85rem; text-align: center;
+.wordmark span { color: var(--color-accent); }
+.mast-link {
+  font-size: var(--text-sm); font-weight: 700; white-space: nowrap;
+  color: var(--color-ink); text-decoration: none;
+  border-bottom: 1px solid var(--color-rule); padding-block: 2px;
+  transition: border-color var(--dur-short) var(--ease-out);
 }
-/* 横に広い表は、はみ出さずに中でスクロールさせる */
-.scroll { overflow-x: auto; }
+.mast-link:hover { border-bottom-color: var(--color-accent); }
+
+/* ---------- 表紙（記録帳） ---------- */
+.hero { position: relative; isolation: isolate; padding-bottom: clamp(var(--space-2xl), 9vw, var(--space-3xl)); }
+.topo {
+  position: absolute; left: 0; top: -5rem; width: 100%; height: calc(100% + 5rem);
+  z-index: -1; pointer-events: none;
+}
+.topo path { fill: none; stroke: var(--color-topo); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.topo path.c-index { stroke: var(--color-topo-idx); stroke-width: 1.4; }
+@media (prefers-reduced-motion: no-preference) {
+  .topo path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw var(--dur-long) var(--ease-out) forwards; }
+  .topo path:nth-child(3n+1) { animation-delay: 120ms; }
+  .topo path:nth-child(3n+2) { animation-delay: 260ms; }
+  .hero-copy { animation: rise var(--dur-med) var(--ease-out) both; }
+  .ledger { animation: rise var(--dur-med) var(--ease-out) 140ms both; }
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.hero-grid {
+  display: grid; gap: var(--space-xl);
+  padding-top: clamp(var(--space-lg), 7vw, var(--space-3xl));
+}
+@media (min-width: 960px) {
+  .hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: var(--space-2xl); }
+}
+.hero-copy { container-type: inline-size; min-width: 0; }
+.hero h1 {
+  /* 1行＝8字。行の途中で折れないよう、列の幅から字の大きさを決める（cqi＝列幅の1%） */
+  font-size: min(var(--text-display), 11.6cqi);
+  line-height: 1.14;
+  letter-spacing: -0.005em;
+}
+.hero h1 .l { display: block; white-space: nowrap; }
+.hero h1 .l + .l { margin-top: 0.06em; }
+.hero h1 .k { color: var(--color-accent); }
+h2, h3, .lead, .statement, .proof p, .caution, .strip p {
+  word-break: auto-phrase;
+}
+.lead {
+  margin-top: var(--space-lg);
+  font-size: var(--text-lg); line-height: 1.8;
+  max-width: 27em;
+}
+.get {
+  margin-top: var(--space-lg);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md);
+}
+.get a.badge { display: inline-block; border-radius: 9px; line-height: 0; }
+.get a.badge img { width: 144px; height: auto; }
+.get small { font-size: var(--text-sm); color: var(--color-ink-2); line-height: 1.6; }
+
+/* 投稿1件の記録票。罫線入りの帳面として組む */
+.ledger {
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px var(--color-shadow), 0 18px 40px -24px var(--color-shadow);
+  padding: var(--space-md) var(--space-md) var(--space-sm);
+}
+.ledger-title, .ledger .split {
+  font-family: var(--font-display); font-weight: var(--w-display); font-feature-settings: "palt";
+  font-size: var(--text-lg); line-height: 1.4;
+  padding-bottom: var(--space-xs);
+  border-bottom: 2px solid var(--color-ink);
+}
+.ledger dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+.ledger dt, .ledger dd { padding-block: 0.55rem; border-bottom: var(--rule-hair) solid var(--color-rule); line-height: 1.6; }
+.ledger dt { font-size: var(--text-sm); color: var(--color-ink-2); font-weight: 700; padding-top: 0.68rem; padding-right: var(--space-md); }
+.ledger .split { margin-top: var(--space-md); }
+@media (max-width: 400px) {
+  .ledger { padding-inline: var(--space-sm); }
+  .ledger dt { padding-right: var(--space-sm); }
+}
+.void { display: flex; align-items: center; gap: var(--space-xs); }
+.void::before {
+  content: ""; flex: 1 1 auto; min-width: 2rem; height: 0.9rem;
+  background: repeating-linear-gradient(-45deg, var(--color-rule) 0 1px, transparent 1px 6px);
+  border: var(--rule-hair) dashed var(--color-rule); border-radius: 2px;
+}
+.void b { color: var(--color-accent); font-weight: 700; font-size: var(--text-sm); white-space: nowrap; }
+.ledger figcaption { margin-top: var(--space-sm); font-size: var(--text-xs); color: var(--color-ink-2); line-height: 1.6; }
+
+/* ---------- 場所を守る設計（Split Studio：主張｜実画面） ---------- */
+.guard, .days, .pro { padding-block: clamp(var(--space-2xl), 9vw, var(--space-3xl)); border-top: var(--rule-hair) solid var(--color-rule); }
+.guard h2, .days h2, .pro h2 { font-size: var(--text-3xl); line-height: 1.25; }
+.statement {
+  margin-top: var(--space-lg);
+  font-family: var(--font-display); font-weight: 600; font-feature-settings: "palt";
+  font-size: var(--text-2xl); line-height: 1.6; letter-spacing: 0.01em;
+  max-width: 24em;
+}
+.proofs { margin-top: var(--space-2xl); display: grid; gap: var(--space-2xl); list-style: none; padding: 0; }
+.proof { display: grid; gap: var(--space-md); align-items: center; }
+@media (min-width: 860px) {
+  .proof { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-2xl); }
+  .proof:nth-child(even) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .proof:nth-child(even) > .proof-text { order: 2; }
+}
+.proof h3 { font-size: var(--text-xl); line-height: 1.45; }
+.proof h3::before {
+  content: ""; display: block; width: 2rem; height: 3px; margin-bottom: var(--space-sm);
+  background: var(--color-accent);
+}
+.proof p { margin-top: var(--space-sm); max-width: 32em; }
+.proof .aside { font-size: var(--text-sm); color: var(--color-ink-2); }
+.shot {
+  border-radius: var(--radius-shot); overflow: hidden;
+  border: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper-2);
+}
+.proof figcaption, .days-note { margin-top: var(--space-xs); font-size: var(--text-xs); color: var(--color-ink-2); line-height: 1.6; }
+.more { margin-top: var(--space-2xl); font-weight: 700; }
+
+/* ---------- できること（実画面の帯） ---------- */
+.strip {
+  margin-top: var(--space-xl);
+  display: grid; gap: var(--space-lg);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none; padding: 0;
+}
+.strip li { min-width: 0; }
+.strip .shot { border-radius: 22px; }
+.strip h3 { margin-top: var(--space-md); font-size: var(--text-xl); line-height: 1.4; }
+.strip p { margin-top: var(--space-2xs); color: var(--color-ink-2); }
+@media (max-width: 767px) {
+  .strip {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(74vw, 300px);
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+    padding-bottom: var(--space-sm);
+    scrollbar-width: thin; scrollbar-color: var(--color-rule) transparent;
+  }
+  .strip li { scroll-snap-align: start; }
+}
+.days-note { margin-top: var(--space-md); }
+
+/* ---------- Pro ---------- */
+.pro-grid { margin-top: var(--space-lg); display: grid; gap: var(--space-xl); }
+@media (min-width: 960px) { .pro-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: start; } }
+.pro-body { display: grid; gap: var(--space-md); max-width: 36rem; align-content: start; }
+.tally { overflow-x: auto; }
+.tally table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.tally caption {
+  text-align: left; caption-side: top;
+  font-family: var(--font-display); font-weight: var(--w-display); font-feature-settings: "palt";
+  font-size: var(--text-lg); line-height: 1.4; padding-bottom: var(--space-xs);
+}
+.tally thead th { border-top: 2px solid var(--color-ink); border-bottom: 2px solid var(--color-ink); color: var(--color-ink-2); font-weight: 700; }
+.tally th, .tally td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.tally tbody th { font-weight: 700; }
+.tally td { color: var(--color-ink-2); }
+.tally td:last-child { color: var(--color-ink); font-weight: 700; }
+.tally thead th:last-child { color: var(--color-accent); }
+.price { font-family: var(--font-display); font-weight: var(--w-display); font-feature-settings: "palt"; font-size: var(--text-xl); line-height: 1.4; }
+.price small { display: block; margin-top: var(--space-3xs); font-family: var(--font-body); font-weight: 400; font-size: var(--text-sm); color: var(--color-ink-2); }
+.free-note { padding-left: var(--space-sm); border-left: 3px solid var(--color-forest); }
+
+/* ---------- 結び（Ft6 letter close） ---------- */
+.close { background: var(--color-paper-3); border-top: var(--rule-hair) solid var(--color-rule); }
+.close .wrap { padding-block: var(--space-2xl) var(--space-xl); display: grid; gap: var(--space-lg); }
+@media (min-width: 860px) { .close .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; } }
+.close .caution { font-family: var(--font-display); font-weight: 600; font-feature-settings: "palt"; font-size: var(--text-xl); line-height: 1.6; max-width: 22em; }
+.close .contact { display: grid; gap: var(--space-xs); font-size: var(--text-sm); }
+.close nav { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); font-weight: 700; }
+.close nav a { white-space: nowrap; }
+.close .sign { font-family: var(--font-display); font-weight: var(--w-display); font-size: var(--text-lg); margin-top: var(--space-2xs); }
+
+/* ---------- 法務文書（privacy / terms）＝本文は一字も変えず、包みだけ組み直す ---------- */
+body.doc main { max-width: 46rem; margin-inline: auto; padding: 0 var(--gutter) var(--space-2xl); }
+body.doc { position: relative; isolation: isolate; }
+body.doc::before {
+  /* 表紙と同じ等高線（img/topo.svg を型にして色はトークンで塗る＝昼夜で色が変わる） */
+  content: ""; position: absolute; z-index: -1; inset: 0 0 auto 0; height: 26rem; pointer-events: none;
+  background: var(--color-topo);
+  -webkit-mask: url(img/topo.svg) center top / cover no-repeat; mask: url(img/topo.svg) center top / cover no-repeat;
+  -webkit-mask-image: url(img/topo.svg), linear-gradient(#000 40%, transparent);
+  -webkit-mask-composite: source-in; mask-image: url(img/topo.svg), linear-gradient(#000 40%, transparent); mask-composite: intersect;
+}
+body.doc header.hero {
+  display: flex; flex-direction: column; gap: var(--space-xs);
+  padding: var(--space-xl) 0; margin-bottom: var(--space-lg);
+  border-bottom: 2px solid var(--color-ink);
+}
+body.doc header.hero .en {
+  order: -1; margin-bottom: var(--space-md); align-self: flex-start;
+  font-family: var(--font-display); font-weight: var(--w-display); font-size: 1.375rem; line-height: 1;
+  letter-spacing: 0.04em; text-decoration: none; color: var(--color-ink);
+}
+body.doc header.hero .en:hover { color: var(--color-accent); }
+body.doc h1 { font-size: var(--text-3xl); line-height: 1.25; }
+body.doc .updated { font-size: var(--text-sm); color: var(--color-ink-2); }
+body.doc main > p { font-size: var(--text-md); }
+body.doc h2 {
+  font-size: var(--text-xl); line-height: 1.45;
+  margin-top: var(--space-2xl); padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+body.doc .card { margin-top: var(--space-sm); display: grid; gap: var(--space-xs); }
+body.doc ul, body.doc ol { margin: 0; padding-left: 1.4em; display: grid; gap: var(--space-2xs); }
+body.doc li::marker { color: var(--color-ink-2); }
+body.doc .scroll { overflow-x: auto; }
+body.doc table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); line-height: 1.65; }
+body.doc th, body.doc td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+body.doc th { font-weight: 700; color: var(--color-ink-2); border-bottom: 2px solid var(--color-ink); }
+body.doc td:first-child { font-weight: 700; white-space: nowrap; }
+body.doc a { overflow-wrap: anywhere; }
+body.doc nav.links {
+  margin-top: var(--space-2xl); padding-top: var(--space-md);
+  border-top: 2px solid var(--color-ink);
+  font-weight: 700; color: var(--color-ink-2);
+}
+body.doc nav.links a { white-space: nowrap; }
+body.doc footer { margin-top: var(--space-sm); font-family: var(--font-display); font-weight: var(--w-display); font-size: var(--text-lg); }
